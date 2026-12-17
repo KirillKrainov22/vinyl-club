@@ -11,6 +11,18 @@ const colors = [
   ["#f5f4ed", "#7b2c2d"], ["#241e1e", "#fff"],
 ];
 
+// Local album artwork is a presentation fallback; API cover URLs take priority.
+const localCovers: Record<string, string> = {
+  "queen/a night at the opera": "/images/covers/a-night-at-the-opera.jpg",
+  "madonna/like a virgin": "/images/covers/like-a-virgin.jpg",
+  "kanye west/graduation": "/images/covers/graduation.jpg",
+  "queen/news of the world": "/images/covers/news-of-the-world.jpg",
+  "madonna/true blue": "/images/covers/true-blue.jpg",
+  "kanye west/the college dropout": "/images/covers/the-college-dropout.jpg",
+  "queen/the game": "/images/covers/the-game.jpg",
+  "madonna/ray of light": "/images/covers/ray-of-light.jpg",
+};
+
 export function artworkStyle(vinyl: VinylWithRelations): CSSProperties {
   const [paper, ink] = colors[(vinyl.id - 1) % colors.length];
   return { "--v": vinyl.vinylColor, "--art": paper, "--print": ink } as CSSProperties;
@@ -61,12 +73,21 @@ export function VinylDisc({ vinyl, ref }: { vinyl: VinylWithRelations; ref?: Ref
 
 export function Sleeve({ vinyl, ref }: { vinyl: VinylWithRelations; ref?: Ref<HTMLDivElement> }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const albumKey = `${vinyl.artist.name.trim().toLowerCase()}/${vinyl.title.trim().toLowerCase()}`;
+  const cover = vinyl.cover ?? localCovers[albumKey] ?? null;
   return (
     <div ref={ref} className="cover" style={artworkStyle(vinyl)}>
       <PrintedLabel vinyl={vinyl} sleeve />
-      {vinyl.cover && failedUrl !== vinyl.cover && (
+      {cover && failedUrl !== cover && (
         // Plain img preserves arbitrary cover URLs from the shared API contract.
-        <img src={vinyl.cover} alt={`Обложка ${vinyl.title}`} onError={() => setFailedUrl(vinyl.cover)} />
+        <img
+          src={cover}
+          alt={`Обложка ${vinyl.artist.name} — ${vinyl.title}`}
+          ref={(image) => {
+            if (image?.complete && image.naturalWidth === 0) setFailedUrl(cover);
+          }}
+          onError={() => setFailedUrl(cover)}
+        />
       )}
     </div>
   );

@@ -73,7 +73,6 @@
   margin-top: 18px;
 }
 .public-site .artist-card-heading h2 { font-size: clamp(28px, 3.6vw, 52px); letter-spacing: -.055em; overflow-wrap: anywhere; }
-.public-site .artist-card-heading > span { font-size: 26px; }
 .public-site .artist-card:hover .artist-card-heading,
 .public-site .artist-card:focus-visible .artist-card-heading { color: var(--red); }
 .public-site .artist-card > p { margin: 8px 0 0; color: var(--blue); font-size: 15px; line-height: 1.45; letter-spacing: -.018em; }
@@ -98,7 +97,6 @@
   .public-site .artist-list { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
   .public-site .artist-card-heading { margin-top: 14px; gap: 8px; }
   .public-site .artist-card-heading h2 { font-size: 28px; }
-  .public-site .artist-card-heading > span { font-size: 21px; }
   .public-site .artist-card > p { font-size: 14px; }
   .public-site .artist-profile-intro { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; margin-bottom: 38px; }
   .public-site .artist-profile-art { grid-row: 1; width: min(100%, 320px); }

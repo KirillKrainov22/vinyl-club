@@ -31,7 +31,7 @@ export default async function ArtistsPage() {
             <li key={artist.id}>
               <Link className="artist-card" href={`/artists/${artist.id}`}>
                 <ArtistPortrait artist={artist} />
-                <div className="artist-card-heading"><h2>{artist.name}</h2><span aria-hidden="true">↗</span></div>
+                <div className="artist-card-heading"><h2>{artist.name}</h2></div>
                 <p>{`${artist.country} · С ${artist.startedYear} года`}</p>
               </Link>
             </li>

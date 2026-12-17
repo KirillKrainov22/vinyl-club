@@ -1,0 +1,110 @@
+.public-site .labels-page { padding-bottom: 48px; }
+
+.public-site .label-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 28px var(--pad) 0;
+  color: var(--blue);
+  font-size: 14px;
+  letter-spacing: -.018em;
+}
+.public-site .label-breadcrumbs a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+.public-site .label-breadcrumbs [aria-current="page"] { color: var(--ink); }
+
+.public-site .labels-heading { margin: 42px var(--pad) 32px; }
+.public-site .labels-heading h1,
+.public-site .label-profile-copy h1 {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -.073em;
+  line-height: .96;
+  overflow-wrap: anywhere;
+}
+.public-site .labels-heading h1 { font-size: clamp(36px, 6.8vw, 112px); }
+.public-site .labels-heading > p { margin: 20px 0 0; font-size: 17px; line-height: 1.42; }
+
+.public-site .label-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 3vw;
+  margin: 0 var(--pad);
+  padding: 0;
+  list-style: none;
+}
+.public-site .label-card { display: block; }
+.public-site .label-mark {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--paper);
+  background: var(--label-color, var(--red));
+}
+.public-site .label-initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 36cqw;
+  font-weight: 700;
+  letter-spacing: -.073em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.public-site .label-mark-caption {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+  padding-top: 4%;
+  border-top: 1px solid #ffffff70;
+  font-size: clamp(11px, 3.5cqw, 16px);
+  letter-spacing: -.018em;
+}
+.public-site .label-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; background: var(--paper); }
+.public-site .label-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.public-site .label-card-heading h2 { font-size: clamp(28px, 3.6vw, 52px); letter-spacing: -.055em; overflow-wrap: anywhere; }
+.public-site .label-card:hover .label-card-heading,
+.public-site .label-card:focus-visible .label-card-heading { color: var(--red); }
+.public-site .label-card > p { margin: 8px 0 0; color: var(--blue); font-size: 15px; line-height: 1.45; letter-spacing: -.018em; }
+
+.public-site .label-profile-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+  margin: 42px var(--pad) 56px;
+}
+.public-site .label-eyebrow { margin: 0 0 20px; color: var(--blue); font-size: 14px; letter-spacing: -.018em; }
+.public-site .label-profile-copy h1 { font-size: clamp(48px, 7vw, 112px); color: var(--red); }
+.public-site .label-origin { margin: 18px 0 22px; color: var(--blue); font-size: 18px; line-height: 1.4; }
+.public-site .label-description { max-width: 48ch; margin: 0 0 26px; font-size: 18px; line-height: 1.5; white-space: pre-line; }
+.public-site .label-records-heading { margin: 0 var(--pad) 30px; padding-top: 32px; border-top: 1px solid var(--ink); }
+.public-site .label-empty { margin: 0 var(--pad) 40px; padding: 28px 0; font-size: 17px; line-height: 1.5; }
+
+@media (max-width: 740px) {
+  .public-site .label-breadcrumbs { margin-top: 22px; font-size: 13px; }
+  .public-site .labels-heading { margin-top: 32px; }
+  .public-site .label-list { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  .public-site .label-card-heading { margin-top: 14px; gap: 8px; }
+  .public-site .label-card-heading h2 { font-size: 28px; }
+  .public-site .label-card > p { font-size: 14px; }
+  .public-site .label-profile-intro { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; margin-bottom: 38px; }
+  .public-site .label-profile-art { grid-row: 1; width: min(100%, 320px); }
+  .public-site .label-origin { font-size: 16px; }
+  .public-site .label-description { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  .public-site .label-list { grid-template-columns: 1fr; }
+  .public-site .label-card-heading h2 { font-size: 38px; }
+}

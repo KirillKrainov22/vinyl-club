@@ -1,0 +1,109 @@
+.public-site .artists-page { padding-bottom: 48px; }
+
+.public-site .artist-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 28px var(--pad) 0;
+  color: var(--blue);
+  font-size: 14px;
+  letter-spacing: -.018em;
+}
+.public-site .artist-breadcrumbs a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+.public-site .artist-breadcrumbs [aria-current="page"] { color: var(--ink); }
+
+.public-site .artists-heading { margin: 42px var(--pad) 32px; }
+.public-site .artists-heading h1,
+.public-site .artist-profile-copy h1 {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -.073em;
+  line-height: .96;
+  overflow-wrap: anywhere;
+}
+.public-site .artists-heading h1 { font-size: clamp(36px, 6.8vw, 112px); }
+.public-site .artists-heading > p { margin: 20px 0 0; font-size: 17px; line-height: 1.42; }
+
+.public-site .artist-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 3vw;
+  margin: 0 var(--pad);
+  padding: 0;
+  list-style: none;
+}
+.public-site .artist-card { display: block; }
+.public-site .artist-portrait {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--paper);
+  background: var(--portrait-color, var(--red));
+}
+.public-site .artist-monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 50cqw;
+  font-weight: 700;
+  letter-spacing: -.073em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.public-site .artist-portrait-caption {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+  padding-top: 4%;
+  border-top: 1px solid #ffffff70;
+  font-size: clamp(11px, 3.5cqw, 16px);
+  letter-spacing: -.018em;
+}
+.public-site .artist-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.public-site .artist-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.public-site .artist-card-heading h2 { font-size: clamp(28px, 3.6vw, 52px); letter-spacing: -.055em; overflow-wrap: anywhere; }
+.public-site .artist-card:hover .artist-card-heading,
+.public-site .artist-card:focus-visible .artist-card-heading { color: var(--red); }
+.public-site .artist-card > p { margin: 8px 0 0; color: var(--blue); font-size: 15px; line-height: 1.45; letter-spacing: -.018em; }
+
+.public-site .artist-profile-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+  margin: 42px var(--pad) 56px;
+}
+.public-site .artist-eyebrow { margin: 0 0 20px; color: var(--blue); font-size: 14px; letter-spacing: -.018em; }
+.public-site .artist-profile-copy h1 { font-size: clamp(56px, 8.5vw, 140px); color: var(--red); }
+.public-site .artist-origin { margin: 18px 0 22px; color: var(--blue); font-size: 18px; line-height: 1.4; }
+.public-site .artist-biography { max-width: 48ch; margin: 0 0 26px; font-size: 18px; line-height: 1.5; white-space: pre-line; }
+.public-site .artist-records-heading { margin: 0 var(--pad) 30px; padding-top: 32px; border-top: 1px solid var(--ink); }
+.public-site .artist-empty { margin: 0 var(--pad) 40px; padding: 28px 0; font-size: 17px; line-height: 1.5; }
+
+@media (max-width: 740px) {
+  .public-site .artist-breadcrumbs { margin-top: 22px; font-size: 13px; }
+  .public-site .artists-heading { margin-top: 32px; }
+  .public-site .artist-list { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  .public-site .artist-card-heading { margin-top: 14px; gap: 8px; }
+  .public-site .artist-card-heading h2 { font-size: 28px; }
+  .public-site .artist-card > p { font-size: 14px; }
+  .public-site .artist-profile-intro { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; margin-bottom: 38px; }
+  .public-site .artist-profile-art { grid-row: 1; width: min(100%, 320px); }
+  .public-site .artist-origin { font-size: 16px; }
+  .public-site .artist-biography { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  .public-site .artist-list { grid-template-columns: 1fr; }
+  .public-site .artist-card-heading h2 { font-size: 38px; }
+}

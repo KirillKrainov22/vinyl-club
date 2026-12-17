@@ -17,6 +17,8 @@ export function PublicNavigation() {
       <Link href="/artists" aria-current={inArtists ? "page" : undefined}>Исполнители</Link>
       <span aria-hidden="true">/</span>
       <Link href="/labels" aria-current={inLabels ? "page" : undefined}>Лейблы</Link>
+      <span aria-hidden="true">/</span>
+      <Link href="/admin/vinyls">Админка</Link>
     </nav>
   );
 }

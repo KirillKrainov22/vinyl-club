@@ -1020,7 +1020,7 @@ body:has(.public-site dialog[open]) {
   .public-site .catalog-count { font-size: 14px; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .public-site header { height: auto; min-height: 92px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding-block: 14px; }
-  .public-site .public-nav { width: 100%; justify-content: space-between; font-size: 12px; }
+  .public-site .public-nav { width: 100%; justify-content: space-between; gap: 6px; font-size: 12px; }
 }

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { VinylWithRelations } from "@/types";
-import { VinylDisc } from "./VinylArtwork";
+import { VinylCard } from "./VinylCard";
 import { VinylPlayer, type DiscOrigin } from "./VinylPlayer";
 
 type Props = { vinyls: VinylWithRelations[] };
@@ -61,7 +61,7 @@ export function Catalog({ vinyls }: Props) {
     <>
       <section className="hero">
         <h1>Vinyl<br /><span>Club</span></h1>
-        <button className="random" disabled={!vinyls.length} onClick={() => open(vinyls[Math.floor(Math.random() * vinyls.length)], heroDiscRef.current?.getBoundingClientRect())}>Случайная пластинка <b aria-hidden="true">↗</b></button>
+        <button className="random" disabled={!vinyls.length} onClick={() => open(vinyls[Math.floor(Math.random() * vinyls.length)], heroDiscRef.current?.getBoundingClientRect())}>Случайная пластинка</button>
         <div className="disc" ref={heroDiscRef} aria-hidden="true"><div className="wax"><div className="label"><b>VC</b><small>33 ⅓ RPM</small></div></div></div>
       </section>
       <div className="tools">
@@ -83,10 +83,7 @@ export function Catalog({ vinyls }: Props) {
       </div>
       <div className="grid">
         {shown.map((vinyl) => (
-          <a className="item" href={`/vinyls/${vinyl.id}`} key={vinyl.id} onClick={(event) => openCard(event, vinyl)}>
-            <VinylDisc vinyl={vinyl} />
-            <strong>{vinyl.title}</strong><span className="by">{vinyl.artist.name}</span><small>{`${vinyl.year} · ${vinyl.genre}`}</small>
-          </a>
+          <VinylCard key={vinyl.id} vinyl={vinyl} onClick={(event) => openCard(event, vinyl)} />
         ))}
         {!shown.length && <div className="empty" role="status">{vinyls.length ? "Ничего не найдено. Измените запрос или сбросьте фильтры." : "Пластинок пока нет"}</div>}
       </div>

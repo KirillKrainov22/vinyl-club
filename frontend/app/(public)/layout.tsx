@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { PublicNavigation } from "@/components/public/PublicNavigation";
 import "@/components/public/vinyl.css";
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
@@ -8,7 +9,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <main id="main-content" tabIndex={-1}>
         <header>
           <Link className="logo" href="/" aria-label="Vinyl Club — главная"><i aria-hidden="true" />Vinyl Club</Link>
-          <span className="mono">Архив пластинок &nbsp; / &nbsp; Vol. 01</span>
+          <PublicNavigation />
         </header>
         {children}
       </main>

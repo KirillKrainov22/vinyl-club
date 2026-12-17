@@ -1,5 +1,5 @@
 import { isMockMode } from "@/mocks/enabled";
-import type { VinylWithRelations } from "@/types";
+import type { Artist, ArtistDetails, VinylWithRelations } from "@/types";
 
 function request(path: string) {
   const base = (process.env.API_URL || "http://localhost:3001/api").replace(/\/$/, "");
@@ -26,5 +26,28 @@ export async function getVinyl(id: number): Promise<VinylWithRelations | null> {
   const response = await request(`/vinyls/${id}`);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`API: не удалось получить пластинку (${response.status}).`);
+  return response.json();
+}
+
+export async function getArtists(): Promise<Artist[]> {
+  if (isMockMode()) {
+    const { getMockData } = await import("@/mocks");
+    return getMockData().artists;
+  }
+  const response = await request("/artists");
+  if (!response.ok) throw new Error(`API: не удалось получить исполнителей (${response.status}).`);
+  const artists: Artist[] = await response.json();
+  if (!Array.isArray(artists)) throw new Error("API: ожидался массив исполнителей.");
+  return artists;
+}
+
+export async function getArtist(id: number): Promise<ArtistDetails | null> {
+  if (isMockMode()) {
+    const { getMockData } = await import("@/mocks");
+    return getMockData().artistDetails.find((artist) => artist.id === id) ?? null;
+  }
+  const response = await request(`/artists/${id}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`API: не удалось получить исполнителя (${response.status}).`);
   return response.json();
 }

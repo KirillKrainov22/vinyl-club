@@ -1,0 +1,18 @@
+:root {
+  --paper: #ffffff;
+  --ink: #171411;
+  --red: #702e2d;
+  --blue: #455970;
+  --type: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--type); }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 12px; background: var(--paper); color: var(--ink); }
+.skip-link:focus { top: 8px; }
+.scaffold-page { padding: 48px clamp(20px, 5vw, 85px); }
+.scaffold-page h1 { margin: 0 0 20px; font-size: clamp(36px, 6vw, 72px); text-transform: uppercase; letter-spacing: -.06em; }
+.scaffold-page p { max-width: 60ch; line-height: 1.5; }
+body:has(.public-site dialog[open]) { overflow: hidden; }

@@ -1,0 +1,48 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Artist {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(160)
+  photo       String?
+  country     String  @db.VarChar(80)
+  biography   String
+  startedYear Int
+  vinyls      Vinyl[]
+}
+
+model Label {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique @db.VarChar(160)
+  logo        String?
+  country     String  @db.VarChar(80)
+  foundedYear Int
+  description String
+  vinyls      Vinyl[]
+}
+
+model Vinyl {
+  id          Int    @id @default(autoincrement())
+  title       String @db.VarChar(160)
+  cover       String?
+  year        Int
+  genre       String @db.VarChar(80)
+  description String
+  trackCount  Int
+  duration    Int
+  vinylColor  String @default("#202020") @db.VarChar(7)
+  artistId    Int
+  labelId     Int
+  artist      Artist @relation(fields: [artistId], references: [id], onDelete: Restrict)
+  label       Label  @relation(fields: [labelId], references: [id], onDelete: Restrict)
+
+  @@index([artistId])
+  @@index([labelId])
+}

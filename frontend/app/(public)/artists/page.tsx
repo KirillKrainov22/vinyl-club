@@ -10,7 +10,8 @@ export const metadata: Metadata = { title: "Исполнители — Vinyl Clu
 export default async function ArtistsPage() {
   const artists = await getArtists();
   const countForm = new Intl.PluralRules("ru").select(artists.length);
-  const countWord = countForm === "one" ? "исполнитель" : countForm === "few" ? "исполнителя" : "исполнителей";
+  const countWord =
+    countForm === "one" ? "исполнитель" : countForm === "few" ? "исполнителя" : "исполнителей";
 
   return (
     <section className="artists-page">
@@ -31,13 +32,19 @@ export default async function ArtistsPage() {
             <li key={artist.id}>
               <Link className="artist-card" href={`/artists/${artist.id}`}>
                 <ArtistPortrait artist={artist} />
-                <div className="artist-card-heading"><h2>{artist.name}</h2></div>
+                <div className="artist-card-heading">
+                  <h2>{artist.name}</h2>
+                </div>
                 <p>{`${artist.country} · С ${artist.startedYear} года`}</p>
               </Link>
             </li>
           ))}
         </ul>
-      ) : <p className="artist-empty" role="status">Исполнителей пока нет. Они появятся здесь после добавления в коллекцию.</p>}
+      ) : (
+        <p className="artist-empty" role="status">
+          Исполнителей пока нет. Они появятся здесь после добавления в коллекцию.
+        </p>
+      )}
     </section>
   );
 }

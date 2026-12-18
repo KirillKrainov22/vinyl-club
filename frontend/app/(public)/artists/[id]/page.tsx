@@ -15,13 +15,16 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
   const artist = await getArtist(Number(id));
   if (!artist) notFound();
   const countForm = new Intl.PluralRules("ru").select(artist.vinyls.length);
-  const countWord = countForm === "one" ? "пластинка" : countForm === "few" ? "пластинки" : "пластинок";
+  const countWord =
+    countForm === "one" ? "пластинка" : countForm === "few" ? "пластинки" : "пластинок";
 
   return (
     <section className="artists-page">
       <nav className="artist-breadcrumbs" aria-label="Навигация по коллекции">
-        <Link href="/">Пластинки</Link><span aria-hidden="true">/</span>
-        <Link href="/artists">Исполнители</Link><span aria-hidden="true">/</span>
+        <Link href="/">Пластинки</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/artists">Исполнители</Link>
+        <span aria-hidden="true">/</span>
         <span aria-current="page">{artist.name}</span>
       </nav>
       <div className="artist-profile-intro">
@@ -30,9 +33,13 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
           <h1>{artist.name}</h1>
           <p className="artist-origin">{`${artist.country} · С ${artist.startedYear} года`}</p>
           <p className="artist-biography">{artist.biography}</p>
-          <a className="pill" href="#artist-vinyls">Пластинки исполнителя ↓</a>
+          <a className="pill" href="#artist-vinyls">
+            Пластинки исполнителя ↓
+          </a>
         </div>
-        <div className="artist-profile-art"><ArtistPortrait artist={artist} priority /></div>
+        <div className="artist-profile-art">
+          <ArtistPortrait artist={artist} priority />
+        </div>
       </div>
       <section id="artist-vinyls" aria-labelledby="artist-vinyls-title">
         <div className="artist-records-heading catalog-heading">
@@ -40,8 +47,16 @@ export default async function ArtistPage({ params }: { params: Promise<{ id: str
           <p className="catalog-count">{`${artist.vinyls.length} ${countWord}`}</p>
         </div>
         {artist.vinyls.length ? (
-          <div className="grid">{artist.vinyls.map((vinyl) => <VinylCard key={vinyl.id} vinyl={vinyl} />)}</div>
-        ) : <p className="artist-empty" role="status">Пластинок этого исполнителя пока нет в коллекции.</p>}
+          <div className="grid">
+            {artist.vinyls.map((vinyl) => (
+              <VinylCard key={vinyl.id} vinyl={vinyl} />
+            ))}
+          </div>
+        ) : (
+          <p className="artist-empty" role="status">
+            Пластинок этого исполнителя пока нет в коллекции.
+          </p>
+        )}
       </section>
     </section>
   );

@@ -15,13 +15,16 @@ export default async function LabelPage({ params }: { params: Promise<{ id: stri
   const label = await getLabel(Number(id));
   if (!label) notFound();
   const countForm = new Intl.PluralRules("ru").select(label.vinyls.length);
-  const countWord = countForm === "one" ? "пластинка" : countForm === "few" ? "пластинки" : "пластинок";
+  const countWord =
+    countForm === "one" ? "пластинка" : countForm === "few" ? "пластинки" : "пластинок";
 
   return (
     <section className="labels-page">
       <nav className="label-breadcrumbs" aria-label="Навигация по коллекции">
-        <Link href="/">Пластинки</Link><span aria-hidden="true">/</span>
-        <Link href="/labels">Лейблы</Link><span aria-hidden="true">/</span>
+        <Link href="/">Пластинки</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/labels">Лейблы</Link>
+        <span aria-hidden="true">/</span>
         <span aria-current="page">{label.name}</span>
       </nav>
       <div className="label-profile-intro">
@@ -30,9 +33,13 @@ export default async function LabelPage({ params }: { params: Promise<{ id: stri
           <h1>{label.name}</h1>
           <p className="label-origin">{`${label.country} · Основан в ${label.foundedYear} году`}</p>
           <p className="label-description">{label.description}</p>
-          <a className="pill" href="#label-vinyls">Пластинки лейбла ↓</a>
+          <a className="pill" href="#label-vinyls">
+            Пластинки лейбла ↓
+          </a>
         </div>
-        <div className="label-profile-art"><LabelMark label={label} priority /></div>
+        <div className="label-profile-art">
+          <LabelMark label={label} priority />
+        </div>
       </div>
       <section id="label-vinyls" aria-labelledby="label-vinyls-title">
         <div className="label-records-heading catalog-heading">
@@ -40,8 +47,16 @@ export default async function LabelPage({ params }: { params: Promise<{ id: stri
           <p className="catalog-count">{`${label.vinyls.length} ${countWord}`}</p>
         </div>
         {label.vinyls.length ? (
-          <div className="grid">{label.vinyls.map((vinyl) => <VinylCard key={vinyl.id} vinyl={vinyl} />)}</div>
-        ) : <p className="label-empty" role="status">Пластинок этого лейбла пока нет в коллекции.</p>}
+          <div className="grid">
+            {label.vinyls.map((vinyl) => (
+              <VinylCard key={vinyl.id} vinyl={vinyl} />
+            ))}
+          </div>
+        ) : (
+          <p className="label-empty" role="status">
+            Пластинок этого лейбла пока нет в коллекции.
+          </p>
+        )}
       </section>
     </section>
   );

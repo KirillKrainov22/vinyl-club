@@ -5,7 +5,9 @@ export default function LabelNotFound() {
     <section className="scaffold-page">
       <h1>Лейбл не найден</h1>
       <p>Возможно, этой записи ещё нет в коллекции.</p>
-      <Link className="pill" href="/labels">Все лейблы</Link>
+      <Link className="pill" href="/labels">
+        Все лейблы
+      </Link>
     </section>
   );
 }

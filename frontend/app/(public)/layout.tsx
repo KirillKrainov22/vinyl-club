@@ -8,7 +8,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     <div className="public-site">
       <main id="main-content" tabIndex={-1}>
         <header>
-          <Link className="logo" href="/" aria-label="Vinyl Club — главная"><i aria-hidden="true" />Vinyl Club</Link>
+          <Link className="logo" href="/" aria-label="Vinyl Club — главная">
+            <i aria-hidden="true" />
+            Vinyl Club
+          </Link>
           <PublicNavigation />
         </header>
         {children}

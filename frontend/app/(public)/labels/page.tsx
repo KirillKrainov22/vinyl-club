@@ -31,13 +31,19 @@ export default async function LabelsPage() {
             <li key={label.id}>
               <Link className="label-card" href={`/labels/${label.id}`}>
                 <LabelMark label={label} />
-                <div className="label-card-heading"><h2>{label.name}</h2></div>
+                <div className="label-card-heading">
+                  <h2>{label.name}</h2>
+                </div>
                 <p>{`${label.country} · С ${label.foundedYear} года`}</p>
               </Link>
             </li>
           ))}
         </ul>
-      ) : <p className="label-empty" role="status">Лейблов пока нет. Они появятся здесь после добавления в коллекцию.</p>}
+      ) : (
+        <p className="label-empty" role="status">
+          Лейблов пока нет. Они появятся здесь после добавления в коллекцию.
+        </p>
+      )}
     </section>
   );
 }

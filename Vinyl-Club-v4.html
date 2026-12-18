@@ -1,149 +1,1346 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vinyl Club — коллекция</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#171411;font:16px Arial,sans-serif;--accent:#702e2d}button,input,select{font:inherit;color:inherit;background:none;border:0}button,select{cursor:pointer}button{padding:0}button:hover{color:#722e2d}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-main{width:min(90%,1390px);margin:auto}header,.tools,.controls,.top,.facts,.bottom{display:flex;align-items:center;gap:14px}header{height:74px;border-bottom:1px solid #222;justify-content:space-between}.logo{font-size:26px;font-weight:800;letter-spacing:-1.6px;display:flex;align-items:center;gap:8px}.logo i{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#111 6%,var(--accent) 7% 36%,#111 37% 55%,#666 57%,#111 60%)}.mono,small{font:12px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.055em}.hero{position:relative;isolation:isolate;overflow:hidden;padding:4vw 0;border-bottom:1px solid}.hero h1{font-size:clamp(72px,10.6vw,165px);line-height:.79;font-weight:600;letter-spacing:-.088em;margin:0 0 2.8vw -.055em}.hero h1 span{color:var(--accent)}.random{border:1px solid;border-radius:40px;padding:5px 5px 5px 20px;display:flex;align-items:center;gap:20px;font-size:15px}.random b,.close{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#151515;color:white;font-size:21px}.random:hover b,.close:hover{background:var(--accent);color:white}
-.disc,.wax{display:block;position:relative;aspect-ratio:1;border-radius:50%;width:100%}.disc{box-shadow:0 5px 7px #29190925,0 1px 2px #0006}.wax{background:repeating-radial-gradient(circle,transparent 0 1.4px,#ffffff20 1.6px, #0003 2px,transparent 2.6px),conic-gradient(from 25deg,#000a,transparent 11%,#fff5 15%,#0007 23%,#000a 34%,#ffffff18 44%,#0008 53%,#fff4 65%,#0009 74%,#0006 96%,#000a),var(--v,#181819);box-shadow:inset 0 0 0 3px #0009,inset 0 0 0 5px #ffffff18}.wax:before,.wax:after{content:'';position:absolute;border-radius:50%;inset:10%;border:2px solid #0006;box-shadow:0 0 0 1px #fff2}.wax:after{inset:20%}.label{position:absolute;inset:30%;border-radius:50%;background:var(--art);display:grid;place-items:center;box-shadow:0 0 0 5px #0007,0 0 0 7px #fff1;overflow:hidden}.label:after{content:'';width:8%;aspect-ratio:1;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px #0009}.hero>.disc{position:absolute;width:60%;right:-10%;top:50%;transform:translateY(-54%);z-index:-1;--art:#702e2d}.hero .label{inset:32%;background:radial-gradient(circle,#ffffff 0 4%,#702e2d 4.5% 60%,#171411 60.5% 61%,#702e2d 61.5%)}.label b{position:absolute;top:17%;font-size:min(2.7vw,40px);letter-spacing:-.08em}.label small{position:absolute;bottom:19%;font-weight:bold;font-size:clamp(8px,1vw,15px)}
-.tools{margin:32px 0 20px;justify-content:space-between}h2{margin:0;font-size:clamp(32px,3.8vw,60px);letter-spacing:-.065em;font-weight:500}sup{font:15px monospace;vertical-align:top;color:#702e2d;margin-left:10px}label{border-bottom:1px solid;display:flex;gap:10px;align-items:center;width:48%;padding:11px 0}input{width:100%;min-width:0}input::placeholder{color:#65635c}.controls{flex-wrap:wrap;gap:8px;margin-bottom:32px}select,.controls button,.bottom button{padding:10px 15px;border:1px solid #c5c1b6;border-radius:40px;font-size:14px}#sort{margin-left:auto}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:38px 3vw;margin-bottom:70px}.item{text-align:center;min-width:0}.item .disc{width:94%;margin:auto;transition:transform .35s}.item:is(:hover,:focus-visible) .disc{transform:translateY(-6px)}.item:is(:hover,:focus-visible) .wax,.spin .wax{animation:roll 6s linear infinite}@keyframes roll{to{transform:rotate(360deg)}}.item strong{display:block;margin:20px 0 4px;font-size:clamp(20px,2vw,29px);letter-spacing:-.055em}.item span.by{display:block;font-size:15px;margin-bottom:7px}.item small{color:#646159}
-dialog{background:#ffffff;border:0;width:min(1140px,94%);max-width:100%;max-height:95dvh;padding:clamp(16px,3vw,44px);border-radius:22px;color:inherit}dialog::backdrop{background:#111c;backdrop-filter:blur(8px)}body:has(dialog[open]){overflow:hidden}.top,.bottom{justify-content:space-between}.top{padding-bottom:16px;border-bottom:1px solid}.detail{display:grid;grid-template-columns:40% 55%;gap:5%;align-items:center;padding:32px 0}.cover{width:34%;aspect-ratio:1;background:var(--art);box-shadow:0 4px 10px #0002;display:flex;align-items:end;padding:8px;margin-bottom:20px}.cover b{color:white;letter-spacing:-.06em;text-shadow:0 1px 4px #0009}.info h2{line-height:.98;font-weight:bold}.artist{font-size:23px;margin:9px 0 20px;letter-spacing:-.04em}.info p{line-height:1.45;max-width:42ch}.facts{font:14px monospace;gap:10px;flex-wrap:wrap}.deck{aspect-ratio:1.34;position:relative;background:linear-gradient(145deg,#fcfcfa,#cac9c6);border:2px solid #aaa9a1;box-shadow:inset 2px 3px 4px white,0 5px #999891,0 12px 20px #0003;border-radius:3%;container-type:inline-size}
-.platter{position:absolute;left:4%;top:5%;width:66%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ddd 0deg 1deg,#222 1deg 3deg);border:2px solid #222;box-shadow:0 4px 7px #0006}.platter:before{content:'';position:absolute;inset:3%;background:#212124;border-radius:50%}#target{position:absolute;inset:3%}.arm{position:absolute;right:9%;top:12%;width:12%;height:68%;transform-origin:50% 10%;transition:transform .65s ease-in-out;filter:drop-shadow(3px 4px 2px #0004)}.arm:before{content:'';position:absolute;left:44%;width:12%;height:93%;background:linear-gradient(90deg,#444,#fff,#555)}.arm:after{content:'';position:absolute;top:85%;left:30%;height:15%;width:37%;background:#333;border-bottom:4px solid #702e2d}.arm i{position:absolute;width:100%;aspect-ratio:1;background:radial-gradient(#bbb,#eee 28%,#222 31% 57%,#777 61%,#222 65%);border-radius:50%}.spin .arm{transform:rotate(27deg)}.switch{position:absolute;bottom:5%;right:5%;width:18%;padding:2% 0;font:bold 2.1cqw monospace;background:#eee;border:1px solid #555;box-shadow:0 2px #555;border-radius:3px}.switch:before{content:'● ';color:#777}.spin .switch:before{color:red}.bottom{border-top:1px solid;padding-top:18px}.bottom button{border-color:#171411}.fly{position:fixed;pointer-events:none;z-index:5}.empty{grid-column:1/-1;text-align:center;padding:45px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.detail{grid-template-columns:1fr;gap:20px;padding:16px 0}.deck{grid-row:1;width:min(100%,55vh);margin:auto}.cover{width:22%;float:right;margin:0 0 12px 12px}.info h2{font-size:32px}.info p{max-width:none}.artist{font-size:19px;margin-bottom:10px}}
-@media(max-width:640px){header{height:60px}.mono{font-size:10px}.hero{padding:30px 0 20px}.hero h1{font-size:15vw;margin-bottom:28px}.hero>.disc{width:73%;right:-24%;top:41%}.random{font-size:13px;gap:10px;padding:4px 4px 4px 12px}.random b{width:28px;height:28px}.tools{align-items:start;flex-direction:column;margin:24px 0 14px}label{width:100%}.grid{grid-template-columns:1fr 1fr;gap:26px 15px}.controls{gap:6px;margin-bottom:24px}select,.controls button{font-size:12px;padding:8px;max-width:48%}#sort{margin:0}.item small{font-size:10px}.item strong{margin-top:13px}.bottom small{display:none}.label small{font-size:6px}.cover b{font-size:11px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vinyl Club — коллекция</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: #171411;
+        font:
+          16px Arial,
+          sans-serif;
+        --accent: #702e2d;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        padding: 0;
+      }
+      button:hover {
+        color: #722e2d;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      main {
+        width: min(90%, 1390px);
+        margin: auto;
+      }
+      header,
+      .tools,
+      .controls,
+      .top,
+      .facts,
+      .bottom {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header {
+        height: 74px;
+        border-bottom: 1px solid #222;
+        justify-content: space-between;
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -1.6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo i {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          #111 6%,
+          var(--accent) 7% 36%,
+          #111 37% 55%,
+          #666 57%,
+          #111 60%
+        );
+      }
+      .mono,
+      small {
+        font:
+          12px "Courier New",
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.055em;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 4vw 0;
+        border-bottom: 1px solid;
+      }
+      .hero h1 {
+        font-size: clamp(72px, 10.6vw, 165px);
+        line-height: 0.79;
+        font-weight: 600;
+        letter-spacing: -0.088em;
+        margin: 0 0 2.8vw -0.055em;
+      }
+      .hero h1 span {
+        color: var(--accent);
+      }
+      .random {
+        border: 1px solid;
+        border-radius: 40px;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        min-height: 48px;
+      }
+      .close {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #151515;
+        color: white;
+        font-size: 21px;
+      }
+      .close:hover {
+        background: var(--accent);
+        color: white;
+      }
+      .disc,
+      .wax {
+        display: block;
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        width: 100%;
+      }
+      .disc {
+        box-shadow:
+          0 5px 7px #29190925,
+          0 1px 2px #0006;
+      }
+      .wax {
+        background:
+          repeating-radial-gradient(
+            circle,
+            transparent 0 1.4px,
+            #ffffff20 1.6px,
+            #0003 2px,
+            transparent 2.6px
+          ),
+          conic-gradient(
+            from 25deg,
+            #000a,
+            transparent 11%,
+            #fff5 15%,
+            #0007 23%,
+            #000a 34%,
+            #ffffff18 44%,
+            #0008 53%,
+            #fff4 65%,
+            #0009 74%,
+            #0006 96%,
+            #000a
+          ),
+          var(--v, #181819);
+        box-shadow:
+          inset 0 0 0 3px #0009,
+          inset 0 0 0 5px #ffffff18;
+      }
+      .wax:before,
+      .wax:after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        inset: 10%;
+        border: 2px solid #0006;
+        box-shadow: 0 0 0 1px #fff2;
+      }
+      .wax:after {
+        inset: 20%;
+      }
+      .label {
+        position: absolute;
+        inset: 30%;
+        border-radius: 50%;
+        background: var(--art);
+        display: grid;
+        place-items: center;
+        box-shadow:
+          0 0 0 5px #0007,
+          0 0 0 7px #fff1;
+        overflow: hidden;
+      }
+      .label:after {
+        content: "";
+        width: 8%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 3px #0009;
+      }
+      .hero > .disc {
+        position: absolute;
+        width: 60%;
+        right: -10%;
+        top: 50%;
+        transform: translateY(-54%);
+        z-index: -1;
+        --art: #702e2d;
+      }
+      .hero .label {
+        inset: 32%;
+        background: radial-gradient(
+          circle,
+          #ffffff 0 4%,
+          #702e2d 4.5% 60%,
+          #171411 60.5% 61%,
+          #702e2d 61.5%
+        );
+      }
+      .label b {
+        position: absolute;
+        top: 17%;
+        font-size: min(2.7vw, 40px);
+        letter-spacing: -0.08em;
+      }
+      .label small {
+        position: absolute;
+        bottom: 19%;
+        font-weight: bold;
+        font-size: clamp(8px, 1vw, 15px);
+      }
+      .tools {
+        margin: 32px 0 20px;
+        justify-content: space-between;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(32px, 3.8vw, 60px);
+        letter-spacing: -0.065em;
+        font-weight: 500;
+      }
+      label {
+        border-bottom: 1px solid;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        width: 48%;
+        padding: 11px 0;
+      }
+      input {
+        width: 100%;
+        min-width: 0;
+      }
+      input::placeholder {
+        color: #65635c;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 32px;
+      }
+      select,
+      .controls button,
+      .bottom button {
+        padding: 10px 15px;
+        border: 1px solid #c5c1b6;
+        border-radius: 40px;
+        font-size: 14px;
+      }
+      #sort {
+        margin-left: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 38px 3vw;
+        margin-bottom: 70px;
+      }
+      .item {
+        text-align: center;
+        min-width: 0;
+      }
+      .item .disc {
+        width: 94%;
+        margin: auto;
+        transition: transform 0.35s;
+      }
+      .item:is(:hover, :focus-visible) .disc {
+        transform: translateY(-6px);
+      }
+      .item:is(:hover, :focus-visible) .wax,
+      .spin .wax {
+        animation: roll 6s linear infinite;
+      }
+      @keyframes roll {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .item strong {
+        display: block;
+        margin: 20px 0 4px;
+        font-size: clamp(20px, 2vw, 29px);
+        letter-spacing: -0.055em;
+      }
+      .item span.by {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 7px;
+      }
+      .item small {
+        color: #646159;
+      }
+      dialog {
+        background: #ffffff;
+        border: 0;
+        width: min(1140px, 94%);
+        max-width: 100%;
+        max-height: 95dvh;
+        padding: clamp(16px, 3vw, 44px);
+        border-radius: 22px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #111c;
+        backdrop-filter: blur(8px);
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .top,
+      .bottom {
+        justify-content: space-between;
+      }
+      .top {
+        padding-bottom: 16px;
+        border-bottom: 1px solid;
+      }
+      .detail {
+        display: grid;
+        grid-template-columns: 40% 55%;
+        gap: 5%;
+        align-items: center;
+        padding: 32px 0;
+      }
+      .cover {
+        width: 34%;
+        aspect-ratio: 1;
+        background: var(--art);
+        box-shadow: 0 4px 10px #0002;
+        display: flex;
+        align-items: end;
+        padding: 8px;
+        margin-bottom: 20px;
+      }
+      .cover b {
+        color: white;
+        letter-spacing: -0.06em;
+        text-shadow: 0 1px 4px #0009;
+      }
+      .info h2 {
+        line-height: 0.98;
+        font-weight: bold;
+      }
+      .artist {
+        font-size: 23px;
+        margin: 9px 0 20px;
+        letter-spacing: -0.04em;
+      }
+      .info p {
+        line-height: 1.45;
+        max-width: 42ch;
+      }
+      .facts {
+        font: 14px monospace;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .deck {
+        aspect-ratio: 1.34;
+        position: relative;
+        background: linear-gradient(145deg, #fcfcfa, #cac9c6);
+        border: 2px solid #aaa9a1;
+        box-shadow:
+          inset 2px 3px 4px white,
+          0 5px #999891,
+          0 12px 20px #0003;
+        border-radius: 3%;
+        container-type: inline-size;
+      }
+      .platter {
+        position: absolute;
+        left: 4%;
+        top: 5%;
+        width: 66%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: repeating-conic-gradient(#ddd 0deg 1deg, #222 1deg 3deg);
+        border: 2px solid #222;
+        box-shadow: 0 4px 7px #0006;
+      }
+      .platter:before {
+        content: "";
+        position: absolute;
+        inset: 3%;
+        background: #212124;
+        border-radius: 50%;
+      }
+      #target {
+        position: absolute;
+        inset: 3%;
+      }
+      .arm {
+        position: absolute;
+        right: 9%;
+        top: 12%;
+        width: 12%;
+        height: 68%;
+        transform-origin: 50% 10%;
+        transition: transform 0.65s ease-in-out;
+        filter: drop-shadow(3px 4px 2px #0004);
+      }
+      .arm:before {
+        content: "";
+        position: absolute;
+        left: 44%;
+        width: 12%;
+        height: 93%;
+        background: linear-gradient(90deg, #444, #fff, #555);
+      }
+      .arm:after {
+        content: "";
+        position: absolute;
+        top: 85%;
+        left: 30%;
+        height: 15%;
+        width: 37%;
+        background: #333;
+        border-bottom: 4px solid #702e2d;
+      }
+      .arm i {
+        position: absolute;
+        width: 100%;
+        aspect-ratio: 1;
+        background: radial-gradient(#bbb, #eee 28%, #222 31% 57%, #777 61%, #222 65%);
+        border-radius: 50%;
+      }
+      .spin .arm {
+        transform: rotate(27deg);
+      }
+      .switch {
+        position: absolute;
+        bottom: 5%;
+        right: 5%;
+        width: 18%;
+        padding: 2% 0;
+        font: bold 2.1cqw monospace;
+        background: #eee;
+        border: 1px solid #555;
+        box-shadow: 0 2px #555;
+        border-radius: 3px;
+      }
+      .switch:before {
+        content: "● ";
+        color: #777;
+      }
+      .spin .switch:before {
+        color: red;
+      }
+      .bottom {
+        border-top: 1px solid;
+        padding-top: 18px;
+      }
+      .bottom button {
+        border-color: #171411;
+      }
+      .fly {
+        position: fixed;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .empty {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 45px;
+      }
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .detail {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 16px 0;
+        }
+        .deck {
+          grid-row: 1;
+          width: min(100%, 55vh);
+          margin: auto;
+        }
+        .cover {
+          width: 22%;
+          float: right;
+          margin: 0 0 12px 12px;
+        }
+        .info h2 {
+          font-size: 32px;
+        }
+        .info p {
+          max-width: none;
+        }
+        .artist {
+          font-size: 19px;
+          margin-bottom: 10px;
+        }
+      }
+      @media (max-width: 640px) {
+        header {
+          height: 60px;
+        }
+        .mono {
+          font-size: 10px;
+        }
+        .hero {
+          padding: 30px 0 20px;
+        }
+        .hero h1 {
+          font-size: 15vw;
+          margin-bottom: 28px;
+        }
+        .hero > .disc {
+          width: 73%;
+          right: -24%;
+          top: 41%;
+        }
+        .random {
+          font-size: 13px;
+          padding: 8px 12px;
+          min-height: 38px;
+        }
+        .tools {
+          align-items: start;
+          flex-direction: column;
+          margin: 24px 0 14px;
+        }
+        label {
+          width: 100%;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 26px 15px;
+        }
+        .controls {
+          gap: 6px;
+          margin-bottom: 24px;
+        }
+        select,
+        .controls button {
+          font-size: 12px;
+          padding: 8px;
+          max-width: 48%;
+        }
+        #sort {
+          margin: 0;
+        }
+        .item small {
+          font-size: 10px;
+        }
+        .item strong {
+          margin-top: 13px;
+        }
+        .bottom small {
+          display: none;
+        }
+        .label small {
+          font-size: 6px;
+        }
+        .cover b {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
 
-:root{--ink:#171411;--paper:#ffffff;--red:#702e2d;--blue:#455970;--type:"Helvetica Neue",Helvetica,Arial,sans-serif}
-body{font-family:var(--type);font-weight:400;letter-spacing:-.032em}
-button,input,select{letter-spacing:inherit}
-main{width:100%;max-width:1640px;--pad:clamp(20px,5vw,85px)}
-header,.hero{background:var(--red);color:var(--paper);padding-inline:var(--pad)}
-header{height:64px;border:0;position:relative}
-header:after{content:"";position:absolute;bottom:0;left:var(--pad);right:var(--pad);height:1px;background:#ffffff70}
-.logo{font-size:21px;letter-spacing:-.065em;font-weight:600}
-.logo i{width:27px;height:27px;background:radial-gradient(circle,var(--paper) 6%,var(--red) 7% 22%,var(--paper) 23% 43%,var(--red) 44% 47%,var(--paper) 48% 58%,var(--red) 59% 62%,var(--paper) 63%)}
-.mono,small,.facts,sup{font-family:var(--type);letter-spacing:-.018em;font-weight:400;text-transform:none}
-.mono{font-size:14px}
-.hero{padding-block:min(3.6vw,59px) min(3vw,49px);border:0}
-.hero h1,h2,.item strong,.cover b,.hero .label b{font-family:var(--type);font-weight:700;text-transform:uppercase;letter-spacing:-.073em}
-.hero h1{font-size:min(12.9vw,212px);line-height:.797;margin:0 0 min(3vw,49px) -.052em}
-.hero h1 span{display:inline-block;color:inherit;margin-left:.68em}
-.hero>.disc{width:59%;right:-8%;top:51%;transform:translateY(-50%);--v:#101011;box-shadow:-14px 18px 22px #210e0b66}
-.hero .label{inset:33%;color:#191716;background:repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 3px),linear-gradient(167deg,#918f87,#f6f1e7 21%,#a09f98 36%,#d1cbc2 46%,#f6efe3 64%,#918e83 81%,#dbd6ca);outline:1px solid #25211f;outline-offset:-7px}
-.hero .label:after{background:#171411}
-.hero .label b{top:12%;font-size:min(4.4vw,70px)}
-.hero .label small{font-weight:500;bottom:18%;font-size:min(1.12vw,18px)}
-.random{font-weight:400;border-color:#ffffff90}
-.random b{color:var(--red);background:var(--paper)}
-.random:hover{color:var(--ink);background:var(--paper)}
-.random:hover b{background:var(--ink)}
-.tools,.controls,.grid{margin-inline:var(--pad)}
-.tools{margin-top:clamp(26px,3vw,50px)}
-h2{font-size:clamp(34px,4.6vw,76px);line-height:1}
-sup{font-size:.33em;color:var(--red);font-weight:500;letter-spacing:-.04em}
-label{width:43%;font-size:18px;border-color:#3a3129}
-input::placeholder,.item small{color:#54493e}
-select,.controls button,.bottom button{border-color:#ad9e8a;font-size:15px}
-select:hover,.controls button:hover,.bottom button:hover{border-color:var(--red)}
-#reset{border-color:transparent;text-decoration:underline;text-underline-offset:4px;color:var(--red)}
-.item strong{font-size:clamp(19px,2.1vw,34px);line-height:1.04;letter-spacing:-.055em}
-.item span.by{font-size:17px;margin:6px 0 3px}
-.item small{font-size:14px;color:var(--blue)}
-dialog{border-radius:8px}
-.info h2{color:var(--red);font-size:clamp(36px,4.5vw,66px)}
-.info p{font-size:17px;line-height:1.42;letter-spacing:-.024em}
-.facts{color:var(--blue);font-size:16px}
-.top small,.bottom small,.info small{font-size:14px}
-.deck{background:repeating-linear-gradient(0deg,#16141206 0 1px,transparent 1px 3px),linear-gradient(155deg,#888781,#f5f2e9 25%,#b5b2ab 48%,#e0dbd2 76%,#aeaba2);box-shadow:inset 1px 2px 3px #fff,0 3px #62554b,0 9px #422b22,0 16px 21px #38262050}
-@media(max-width:740px){
-header{height:54px}.logo{font-size:18px}.mono{font-size:11px}
-.hero{padding-block:36px 23px}.hero h1{font-size:15vw;margin-bottom:32px}.hero h1 span{margin-left:.35em}
-.hero>.disc{width:77%;right:-28%;top:43%}.hero .label b{font-size:6vw}.hero .label small{font-size:2vw}.hero .label{outline-offset:-4px}
-.tools{flex-direction:column;align-items:stretch;gap:12px}label{width:100%;font-size:16px}
-select,.controls button{font-size:13px;padding:8px 10px}.item strong{font-size:18px}.item span.by{font-size:15px}.item small{font-size:13px}
-.info h2{font-size:34px}.info p{font-size:16px}.cover b{font-size:10px}
-}
+      :root {
+        --ink: #171411;
+        --paper: #ffffff;
+        --red: #702e2d;
+        --blue: #455970;
+        --type: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      body {
+        font-family: var(--type);
+        font-weight: 400;
+        letter-spacing: -0.032em;
+      }
+      button,
+      input,
+      select {
+        letter-spacing: inherit;
+      }
+      main {
+        width: 100%;
+        max-width: 1640px;
+        --pad: clamp(20px, 5vw, 85px);
+      }
+      header,
+      .hero {
+        background: var(--red);
+        color: var(--paper);
+        padding-inline: var(--pad);
+      }
+      header {
+        height: 64px;
+        border: 0;
+        position: relative;
+      }
+      header:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: var(--pad);
+        right: var(--pad);
+        height: 1px;
+        background: #ffffff70;
+      }
+      .logo {
+        font-size: 21px;
+        letter-spacing: -0.065em;
+        font-weight: 600;
+      }
+      .logo i {
+        width: 27px;
+        height: 27px;
+        background: radial-gradient(
+          circle,
+          var(--paper) 6%,
+          var(--red) 7% 22%,
+          var(--paper) 23% 43%,
+          var(--red) 44% 47%,
+          var(--paper) 48% 58%,
+          var(--red) 59% 62%,
+          var(--paper) 63%
+        );
+      }
+      .mono,
+      small,
+      .facts {
+        font-family: var(--type);
+        letter-spacing: -0.018em;
+        font-weight: 400;
+        text-transform: none;
+      }
+      .mono {
+        font-size: 14px;
+      }
+      .hero {
+        padding-block: min(3.6vw, 59px) min(3vw, 49px);
+        border: 0;
+      }
+      .hero h1,
+      h2,
+      .item strong,
+      .cover b,
+      .hero .label b {
+        font-family: var(--type);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.073em;
+      }
+      .hero h1 {
+        font-size: min(12.9vw, 212px);
+        line-height: 0.797;
+        margin: 0 0 min(3vw, 49px) -0.052em;
+      }
+      .hero h1 span {
+        display: inline-block;
+        color: inherit;
+        margin-left: 0.68em;
+      }
+      .hero > .disc {
+        width: 59%;
+        right: -8%;
+        top: 51%;
+        transform: translateY(-50%);
+        --v: #101011;
+        box-shadow: -14px 18px 22px #210e0b66;
+      }
+      .hero .label {
+        inset: 33%;
+        color: #191716;
+        background:
+          repeating-linear-gradient(0deg, #00000008 0 1px, transparent 1px 3px),
+          linear-gradient(
+            167deg,
+            #918f87,
+            #f6f1e7 21%,
+            #a09f98 36%,
+            #d1cbc2 46%,
+            #f6efe3 64%,
+            #918e83 81%,
+            #dbd6ca
+          );
+        outline: 1px solid #25211f;
+        outline-offset: -7px;
+      }
+      .hero .label:after {
+        background: #171411;
+      }
+      .hero .label b {
+        top: 12%;
+        font-size: min(4.4vw, 70px);
+      }
+      .hero .label small {
+        font-weight: 500;
+        bottom: 18%;
+        font-size: min(1.12vw, 18px);
+      }
+      .random {
+        font-weight: 400;
+        border-color: #ffffff90;
+      }
+      .random:hover {
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .tools,
+      .controls,
+      .grid {
+        margin-inline: var(--pad);
+      }
+      .tools {
+        margin-top: clamp(26px, 3vw, 50px);
+      }
+      h2 {
+        font-size: clamp(34px, 4.6vw, 76px);
+        line-height: 1;
+      }
+      label {
+        width: 43%;
+        font-size: 18px;
+        border-color: #3a3129;
+      }
+      input::placeholder,
+      .item small {
+        color: #54493e;
+      }
+      select,
+      .controls button,
+      .bottom button {
+        border-color: #ad9e8a;
+        font-size: 15px;
+      }
+      select:hover,
+      .controls button:hover,
+      .bottom button:hover {
+        border-color: var(--red);
+      }
+      #reset {
+        border-color: transparent;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        color: var(--red);
+      }
+      .item strong {
+        font-size: clamp(19px, 2.1vw, 34px);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+      }
+      .item span.by {
+        font-size: 17px;
+        margin: 6px 0 3px;
+      }
+      .item small {
+        font-size: 14px;
+        color: var(--blue);
+      }
+      dialog {
+        border-radius: 8px;
+      }
+      .info h2 {
+        color: var(--red);
+        font-size: clamp(36px, 4.5vw, 66px);
+      }
+      .info p {
+        font-size: 17px;
+        line-height: 1.42;
+        letter-spacing: -0.024em;
+      }
+      .facts {
+        color: var(--blue);
+        font-size: 16px;
+      }
+      .top small,
+      .bottom small,
+      .info small {
+        font-size: 14px;
+      }
+      .deck {
+        background:
+          repeating-linear-gradient(0deg, #16141206 0 1px, transparent 1px 3px),
+          linear-gradient(155deg, #888781, #f5f2e9 25%, #b5b2ab 48%, #e0dbd2 76%, #aeaba2);
+        box-shadow:
+          inset 1px 2px 3px #fff,
+          0 3px #62554b,
+          0 9px #422b22,
+          0 16px 21px #38262050;
+      }
+      @media (max-width: 740px) {
+        header {
+          height: 54px;
+        }
+        .logo {
+          font-size: 18px;
+        }
+        .mono {
+          font-size: 11px;
+        }
+        .hero {
+          padding-block: 36px 23px;
+        }
+        .hero h1 {
+          font-size: 15vw;
+          margin-bottom: 32px;
+        }
+        .hero h1 span {
+          margin-left: 0.35em;
+        }
+        .hero > .disc {
+          width: 77%;
+          right: -28%;
+          top: 43%;
+        }
+        .hero .label b {
+          font-size: 6vw;
+        }
+        .hero .label small {
+          font-size: 2vw;
+        }
+        .hero .label {
+          outline-offset: -4px;
+        }
+        .tools {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+        }
+        label {
+          width: 100%;
+          font-size: 16px;
+        }
+        select,
+        .controls button {
+          font-size: 13px;
+          padding: 8px 10px;
+        }
+        .item strong {
+          font-size: 18px;
+        }
+        .item span.by {
+          font-size: 15px;
+        }
+        .item small {
+          font-size: 13px;
+        }
+        .info h2 {
+          font-size: 34px;
+        }
+        .info p {
+          font-size: 16px;
+        }
+        .cover b {
+          font-size: 10px;
+        }
+      }
 
-.disc[style] .label,.info .cover{color:var(--print);background:var(--art);letter-spacing:normal}
-.disc[style] .label{inset:29%;box-shadow:0 0 0 2px #0006,0 0 0 4px #ffffff18,inset 0 1px 3px #0003}
-.disc[style] .label:after{position:absolute;background:#fff;width:7%;box-shadow:inset 0 1px 2px #0008}
-.disc[style] .label svg,.cover svg{display:block;position:absolute;inset:0}
-.info .cover{padding:0;position:relative;box-shadow:inset 0 0 0 1px #0002,0 4px 10px #0002}
-</style>
-<main><header><div class="logo"><i></i>Vinyl Club</div><span class="mono">Архив пластинок &nbsp; / &nbsp; Vol. 01</span></header>
-<section class="hero"><h1>Vinyl<br><span>Club</span></h1><button class="random" id="rnd">Случайная пластинка <b>↗</b></button>
-<div class="disc"><div class="wax"><div class="label"><b>VC</b><small>33 ⅓ RPM</small></div></div></div></section>
-<div class="tools"><h2>Пластинки<sup id="count"></sup></h2><label><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input id="q" type="search" aria-label="Поиск по исполнителю или названию альбома" placeholder="Исполнитель или название альбома"></label></div>
-<div class="controls"><select id="genre" aria-label="Жанр"><option value="">Жанр</option></select><select id="year" aria-label="Год"><option value="">Год</option></select><select id="artist" aria-label="Исполнитель"><option value="">Исполнитель</option></select><button id="reset">Сбросить</button><select id="sort" aria-label="Сортировка"><option value="0">По умолчанию</option><option value="-1">Сначала новые</option><option value="1">Сначала старые</option></select></div>
-<div class="grid" id="grid"></div></main>
-<dialog id="modal" aria-labelledby="album"><div class="top"><small id="number"></small><button class="close" aria-label="Закрыть" id="closeBtn">×</button></div><div class="detail"><div class="info" id="info"></div>
-<div class="deck" id="deck"><div class="platter"><div id="target"></div></div><div class="arm"><i></i></div><button id="toggle" class="switch" aria-label="Остановить или запустить вращение">START</button></div></div>
-<div class="bottom"><button id="prev">← Назад</button><small>Vinyl Club / 33 ⅓</small><button id="next">Дальше →</button></div></dialog>
-<script>
-const records=[
-['Night Lines','North Harbor',2020,'Jazz','#19191d','#e4d3bb','#782f2e','Мягкий контрабас, редкие аккорды фортепиано и шум ночного порта. Альбом записан за три ночи в старой лодочной мастерской.'],
-['Tangerine','June Park',2024,'Soul','#692625','#d4c7b1','#39251e','Летняя запись на аналоговую ленту. Хоровые партии и медные духовые звучат так, будто музыканты играют в одной комнате со слушателем.'],
-['Blue Hour','Forma',2019,'Ambient','#405168','#e5daca','#43536b','Полевые записи северного побережья и медленные слои синтезатора. Каждая сторона посвящена одному часу перед рассветом.'],
-['Slow Motion','The Pines',2022,'Indie','#19191c','#ccc7be','#54382b','Камерная гитарная пластинка с тихими дуэтами. В паузах между песнями слышно, как за окном студии начинается дождь.'],
-['Orbit','Forma',2025,'Electronic','#36251e','#e9ddc9','#752f30','Ритмичные петли и воздушные мелодии, собранные на модульных синтезаторах.'],
-['East Coast','North Harbor',2018,'Jazz','#1b2029','#dfcdb3','#526780','Дебютный альбом квартета. Живые импровизации со звуками набережной.'],
-['Paper Sun','June Park',2021,'Soul','#19191c','#c6c6bf','#342017','Небольшой ансамбль, тёплый звук электропиано и вокал в несколько слоёв.'],
-['After Rain','The Pines',2024,'Indie','#76372b','#a5b0bc','#7d5240','Восемь коротких историй о возвращении домой. Акустическая гитара и струнный квартет.']]
-const $=id=>document.getElementById(id)
-const [q,genre,year,artist,sort,grid,modal,target,deck,toggle]=['q','genre','year','artist','sort','grid','modal','target','deck','toggle'].map($)
-const filters=[genre,year,artist]
-filters.forEach((s,i)=>[...new Set(records.map(r=>r[3-i]))].sort().forEach(x=>s.add(new Option(x,x))))
-const colors=[['#782d2e','#fffaf6'],['#fffdf9','#752628'],['#e3ebf2','#182c40'],['#fcfaf6','#211d1a'],['#b7c8d1','#19283a'],['#435871','#fff'],['#f5f4ed','#7b2c2d'],['#241e1e','#fff']]
-const art=i=>'--v:'+records[i][4]+';--art:'+colors[i][0]+';--print:'+colors[i][1]
-function printLabel(i,sleeve=false){
- const [title,artist,year]=records[i]
- const heading=title.toUpperCase()
- const line=(y,size,text,weight=500,x=100,extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" ${extra}>${text}</text>`
- const serial='VC–00'+(i+1)
- const type=i%3===0?'Georgia,serif':'Helvetica Neue,Arial,sans-serif'
- const album=line(69,Math.min(32,242/heading.length),heading,700,100,`font-family="${type}" letter-spacing="-0.8"`)
- const stamp=line(36,11,'VINYL CLUB',700,100,'letter-spacing="1.6"')
- const center=line(104,12,'A',700,36)+line(104,10,'33 ⅓',600,163)
- const credit=line(140,16,artist,600)+line(162,10,serial+' / '+year)
- const content=sleeve?
-   line(19,9,'VINYL CLUB',700,39)+line(19,9,serial,500,169)+
-   '<path d="M10 26H190M10 171H190" stroke="currentColor"/>'+
-   heading.split(' ').map((word,j,words)=>line((words.length===1?116:94)+j*38,Math.min(49,275/word.length),word,700,100,`font-family="${type}" letter-spacing="-1.7"`)).join('')+
-   line(189,13,artist,600):
-   '<circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" opacity=".65"/><path d="M42 80H158M42 119H158" stroke="currentColor" opacity=".6"/>'+stamp+album+center+credit
- return `<svg aria-hidden="true" viewBox="0 0 200 200" width="100%" height="100%" fill="currentColor" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif">${content}</svg>`
-}
-const disc=i=>'<span class="disc" style="'+art(i)+'"><span class="wax"><span class="label">'+printLabel(i)+'</span></span></span>'
-let shown=[],current,flight
-function render(){
-shown=records.map((_,i)=>i).filter(i=>{let r=records[i];return (r[0]+' '+r[1]).toLowerCase().includes(q.value.toLowerCase().trim())&&filters.every((s,k)=>!s.value||s.value==r[3-k])}).sort((i,j)=>sort.value*(records[i][2]-records[j][2]))
-$('count').textContent=shown.length
-grid.innerHTML=shown.map(i=>{let [title,by,y,g]=records[i];return '<button class="item" data-i="'+i+'">'+disc(i)+'<strong>'+title+'</strong><span class="by">'+by+'</span><small>'+y+' · '+g+'</small></button>'}).join('')||'<div class="empty">Ничего не найдено. Измените запрос или сбросьте фильтры.</div>'
-}
-q.oninput=render;[...filters,sort].forEach(s=>s.onchange=render)
-$('reset').onclick=()=>{q.value='';[...filters,sort].forEach(s=>s.selectedIndex=0);render()}
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function spin(on){deck.classList.toggle('spin',on);toggle.textContent=on?'STOP':'START'}
-function clean(){if(flight){flight.cancel();flight=null}modal.querySelector('.fly')?.remove();spin(false)}
-function openRecord(i,source){
-clean();current=i
-let [title,by,yr,g,v,a,b,desc]=records[i]
-$('info').innerHTML='<div class="cover" style="'+art(i)+'">'+printLabel(i,true)+'</div><h2 id="album">'+title+'</h2><div class="artist">'+by+'</div><div class="facts">'+yr+' · '+g+' · '+[8,10,7,9,12,6,9,8][i]+' тр. · '+(38+i)+' мин</div><p>'+desc+'</p><small>'+['Slow Spin Records','Studio 45','Side B','Studio 45'][i%4]+'</small>'
-$('number').textContent='VC — 00'+(i+1)+' / Пластинка'
-target.innerHTML=disc(i);target.style.visibility='hidden';toggle.disabled=true
-if(!modal.open)modal.showModal()
-modal.scrollTop=0
-const end=target.getBoundingClientRect(),start=source||modal.querySelector('.cover').getBoundingClientRect()
-function land(){modal.querySelector('.fly')?.remove();target.style.visibility='';toggle.disabled=false;spin(!reduced.matches);toggle.hidden=reduced.matches}
-if(reduced.matches){land();return}
-const fly=target.firstElementChild.cloneNode(true);fly.classList.add('fly');modal.append(fly)
-Object.assign(fly.style,{left:end.x+'px',top:end.y+'px',width:end.width+'px'})
-let x=start.x-end.x+(start.width-end.width)/2,y=start.y-end.y+(start.width-end.width)/2
-flight=fly.animate([{transform:'translate('+x+'px,'+y+'px) scale('+start.width/end.width+') rotate(-90deg)'},{transform:'translate('+x*.45+'px,'+(y*.45-35)+'px) scale(1.05) rotate(-35deg)'},{transform:'none'}],{duration:790,easing:'cubic-bezier(.25,.55,.3,1)'})
-flight.onfinish=land
-}
-grid.onclick=e=>{let btn=e.target.closest('button');if(btn)openRecord(+btn.dataset.i,btn.querySelector('.disc').getBoundingClientRect())}
-$('rnd').onclick=()=>openRecord(Math.floor(Math.random()*records.length),document.querySelector('.hero .disc').getBoundingClientRect())
-toggle.onclick=()=>spin(!deck.classList.contains('spin'))
-$('closeBtn').onclick=()=>modal.close();modal.onclose=clean
-$('prev').onclick=()=>openRecord((current+records.length-1)%records.length)
-$('next').onclick=()=>openRecord((current+1)%records.length)
-render()
-</script></html>
+      .disc[style] .label,
+      .info .cover {
+        color: var(--print);
+        background: var(--art);
+        letter-spacing: normal;
+      }
+      .disc[style] .label {
+        inset: 29%;
+        box-shadow:
+          0 0 0 2px #0006,
+          0 0 0 4px #ffffff18,
+          inset 0 1px 3px #0003;
+      }
+      .disc[style] .label:after {
+        position: absolute;
+        background: #fff;
+        width: 7%;
+        box-shadow: inset 0 1px 2px #0008;
+      }
+      .disc[style] .label svg,
+      .cover svg {
+        display: block;
+        position: absolute;
+        inset: 0;
+      }
+      .info .cover {
+        padding: 0;
+        position: relative;
+        box-shadow:
+          inset 0 0 0 1px #0002,
+          0 4px 10px #0002;
+      }
+      .catalog-heading {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+      }
+      .catalog-count {
+        margin: 0;
+        color: var(--blue);
+        font-size: 15px;
+        letter-spacing: -0.018em;
+        white-space: nowrap;
+      }
+      .controls select {
+        --select-height: 42px;
+        -webkit-appearance: none;
+        appearance: none;
+        height: var(--select-height);
+        padding: 0 44px 0 15px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23171411' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 12px 8px;
+        background-position: right calc((var(--select-height) - 8px) / 2) center;
+      }
+      @media (max-width: 740px) {
+        .controls select {
+          --select-height: 36px;
+          padding-left: 12px;
+        }
+        .catalog-count {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo"><i></i>Vinyl Club</div>
+        <span class="mono">Архив пластинок &nbsp; / &nbsp; Vol. 01</span>
+      </header>
+      <section class="hero">
+        <h1>Vinyl<br /><span>Club</span></h1>
+        <button class="random" id="rnd">Случайная пластинка</button>
+        <div class="disc">
+          <div class="wax">
+            <div class="label"><b>VC</b><small>33 ⅓ RPM</small></div>
+          </div>
+        </div>
+      </section>
+      <div class="tools">
+        <div class="catalog-heading">
+          <h2>Пластинки</h2>
+          <p class="catalog-count" id="count" role="status"></p>
+        </div>
+        <label
+          ><svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="10" cy="10" r="7.5" />
+            <path d="m16 16 6 6" /></svg
+          ><input
+            id="q"
+            type="search"
+            aria-label="Поиск по исполнителю или названию альбома"
+            placeholder="Исполнитель или название альбома"
+        /></label>
+      </div>
+      <div class="controls">
+        <select id="genre" aria-label="Жанр">
+          <option value="">Жанр</option></select
+        ><select id="year" aria-label="Год">
+          <option value="">Год</option></select
+        ><select id="artist" aria-label="Исполнитель">
+          <option value="">Исполнитель</option></select
+        ><button id="reset">Сбросить</button
+        ><select id="sort" aria-label="Сортировка">
+          <option value="0">По умолчанию</option>
+          <option value="-1">Сначала новые</option>
+          <option value="1">Сначала старые</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </main>
+    <dialog id="modal" aria-labelledby="album">
+      <div class="top">
+        <small id="number"></small
+        ><button class="close" aria-label="Закрыть" id="closeBtn">×</button>
+      </div>
+      <div class="detail">
+        <div class="info" id="info"></div>
+        <div class="deck" id="deck">
+          <div class="platter"><div id="target"></div></div>
+          <div class="arm"><i></i></div>
+          <button id="toggle" class="switch" aria-label="Остановить или запустить вращение">
+            START
+          </button>
+        </div>
+      </div>
+      <div class="bottom">
+        <button id="prev">← Назад</button><small>Vinyl Club / 33 ⅓</small
+        ><button id="next">Дальше →</button>
+      </div>
+    </dialog>
+    <script>
+      const records = [
+        [
+          "Night Lines",
+          "North Harbor",
+          2020,
+          "Jazz",
+          "#19191d",
+          "#e4d3bb",
+          "#782f2e",
+          "Мягкий контрабас, редкие аккорды фортепиано и шум ночного порта. Альбом записан за три ночи в старой лодочной мастерской.",
+        ],
+        [
+          "Tangerine",
+          "June Park",
+          2024,
+          "Soul",
+          "#692625",
+          "#d4c7b1",
+          "#39251e",
+          "Летняя запись на аналоговую ленту. Хоровые партии и медные духовые звучат так, будто музыканты играют в одной комнате со слушателем.",
+        ],
+        [
+          "Blue Hour",
+          "Forma",
+          2019,
+          "Ambient",
+          "#405168",
+          "#e5daca",
+          "#43536b",
+          "Полевые записи северного побережья и медленные слои синтезатора. Каждая сторона посвящена одному часу перед рассветом.",
+        ],
+        [
+          "Slow Motion",
+          "The Pines",
+          2022,
+          "Indie",
+          "#19191c",
+          "#ccc7be",
+          "#54382b",
+          "Камерная гитарная пластинка с тихими дуэтами. В паузах между песнями слышно, как за окном студии начинается дождь.",
+        ],
+        [
+          "Orbit",
+          "Forma",
+          2025,
+          "Electronic",
+          "#36251e",
+          "#e9ddc9",
+          "#752f30",
+          "Ритмичные петли и воздушные мелодии, собранные на модульных синтезаторах.",
+        ],
+        [
+          "East Coast",
+          "North Harbor",
+          2018,
+          "Jazz",
+          "#1b2029",
+          "#dfcdb3",
+          "#526780",
+          "Дебютный альбом квартета. Живые импровизации со звуками набережной.",
+        ],
+        [
+          "Paper Sun",
+          "June Park",
+          2021,
+          "Soul",
+          "#19191c",
+          "#c6c6bf",
+          "#342017",
+          "Небольшой ансамбль, тёплый звук электропиано и вокал в несколько слоёв.",
+        ],
+        [
+          "After Rain",
+          "The Pines",
+          2024,
+          "Indie",
+          "#76372b",
+          "#a5b0bc",
+          "#7d5240",
+          "Восемь коротких историй о возвращении домой. Акустическая гитара и струнный квартет.",
+        ],
+      ];
+      const $ = (id) => document.getElementById(id);
+      const [q, genre, year, artist, sort, grid, modal, target, deck, toggle] = [
+        "q",
+        "genre",
+        "year",
+        "artist",
+        "sort",
+        "grid",
+        "modal",
+        "target",
+        "deck",
+        "toggle",
+      ].map($);
+      const filters = [genre, year, artist];
+      filters.forEach((s, i) =>
+        [...new Set(records.map((r) => r[3 - i]))].sort().forEach((x) => s.add(new Option(x, x))),
+      );
+      const colors = [
+        ["#782d2e", "#fffaf6"],
+        ["#fffdf9", "#752628"],
+        ["#e3ebf2", "#182c40"],
+        ["#fcfaf6", "#211d1a"],
+        ["#b7c8d1", "#19283a"],
+        ["#435871", "#fff"],
+        ["#f5f4ed", "#7b2c2d"],
+        ["#241e1e", "#fff"],
+      ];
+      const art = (i) =>
+        "--v:" + records[i][4] + ";--art:" + colors[i][0] + ";--print:" + colors[i][1];
+      function printLabel(i, sleeve = false) {
+        const [title, artist, year] = records[i];
+        const heading = title.toUpperCase();
+        const line = (y, size, text, weight = 500, x = 100, extra = "") =>
+          `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" ${extra}>${text}</text>`;
+        const serial = "VC–00" + (i + 1);
+        const type = i % 3 === 0 ? "Georgia,serif" : "Helvetica Neue,Arial,sans-serif";
+        const album = line(
+          69,
+          Math.min(32, 242 / heading.length),
+          heading,
+          700,
+          100,
+          `font-family="${type}" letter-spacing="-0.8"`,
+        );
+        const stamp = line(36, 11, "VINYL CLUB", 700, 100, 'letter-spacing="1.6"');
+        const center = line(104, 12, "A", 700, 36) + line(104, 10, "33 ⅓", 600, 163);
+        const credit = line(140, 16, artist, 600) + line(162, 10, serial + " / " + year);
+        const content = sleeve
+          ? line(19, 9, "VINYL CLUB", 700, 39) +
+            line(19, 9, serial, 500, 169) +
+            '<path d="M10 26H190M10 171H190" stroke="currentColor"/>' +
+            heading
+              .split(" ")
+              .map((word, j, words) =>
+                line(
+                  (words.length === 1 ? 116 : 94) + j * 38,
+                  Math.min(49, 275 / word.length),
+                  word,
+                  700,
+                  100,
+                  `font-family="${type}" letter-spacing="-1.7"`,
+                ),
+              )
+              .join("") +
+            line(189, 13, artist, 600)
+          : '<circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" opacity=".65"/><path d="M42 80H158M42 119H158" stroke="currentColor" opacity=".6"/>' +
+            stamp +
+            album +
+            center +
+            credit;
+        return `<svg aria-hidden="true" viewBox="0 0 200 200" width="100%" height="100%" fill="currentColor" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif">${content}</svg>`;
+      }
+      const disc = (i) =>
+        '<span class="disc" style="' +
+        art(i) +
+        '"><span class="wax"><span class="label">' +
+        printLabel(i) +
+        "</span></span></span>";
+      let shown = [],
+        current,
+        flight;
+      function render() {
+        shown = records
+          .map((_, i) => i)
+          .filter((i) => {
+            let r = records[i];
+            return (
+              (r[0] + " " + r[1]).toLowerCase().includes(q.value.toLowerCase().trim()) &&
+              filters.every((s, k) => !s.value || s.value == r[3 - k])
+            );
+          })
+          .sort((i, j) => sort.value * (records[i][2] - records[j][2]));
+        const countForm = new Intl.PluralRules("ru").select(shown.length);
+        const countWord =
+          countForm === "one" ? "пластинка" : countForm === "few" ? "пластинки" : "пластинок";
+        $("count").textContent = shown.length + " " + countWord;
+        grid.innerHTML =
+          shown
+            .map((i) => {
+              let [title, by, y, g] = records[i];
+              return (
+                '<button class="item" data-i="' +
+                i +
+                '">' +
+                disc(i) +
+                "<strong>" +
+                title +
+                '</strong><span class="by">' +
+                by +
+                "</span><small>" +
+                y +
+                " · " +
+                g +
+                "</small></button>"
+              );
+            })
+            .join("") ||
+          '<div class="empty">Ничего не найдено. Измените запрос или сбросьте фильтры.</div>';
+      }
+      q.oninput = render;
+      [...filters, sort].forEach((s) => (s.onchange = render));
+      $("reset").onclick = () => {
+        q.value = "";
+        [...filters, sort].forEach((s) => (s.selectedIndex = 0));
+        render();
+      };
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      function spin(on) {
+        deck.classList.toggle("spin", on);
+        toggle.textContent = on ? "STOP" : "START";
+      }
+      function clean() {
+        if (flight) {
+          flight.cancel();
+          flight = null;
+        }
+        modal.querySelector(".fly")?.remove();
+        spin(false);
+      }
+      function openRecord(i, source) {
+        clean();
+        current = i;
+        let [title, by, yr, g, v, a, b, desc] = records[i];
+        $("info").innerHTML =
+          '<div class="cover" style="' +
+          art(i) +
+          '">' +
+          printLabel(i, true) +
+          '</div><h2 id="album">' +
+          title +
+          '</h2><div class="artist">' +
+          by +
+          '</div><div class="facts">' +
+          yr +
+          " · " +
+          g +
+          " · " +
+          [8, 10, 7, 9, 12, 6, 9, 8][i] +
+          " тр. · " +
+          (38 + i) +
+          " мин</div><p>" +
+          desc +
+          "</p><small>" +
+          ["Slow Spin Records", "Studio 45", "Side B", "Studio 45"][i % 4] +
+          "</small>";
+        $("number").textContent = "VC — 00" + (i + 1) + " / Пластинка";
+        target.innerHTML = disc(i);
+        target.style.visibility = "hidden";
+        toggle.disabled = true;
+        if (!modal.open) modal.showModal();
+        modal.scrollTop = 0;
+        const end = target.getBoundingClientRect(),
+          start = source || modal.querySelector(".cover").getBoundingClientRect();
+        function land() {
+          modal.querySelector(".fly")?.remove();
+          target.style.visibility = "";
+          toggle.disabled = false;
+          spin(!reduced.matches);
+          toggle.hidden = reduced.matches;
+        }
+        if (reduced.matches) {
+          land();
+          return;
+        }
+        const fly = target.firstElementChild.cloneNode(true);
+        fly.classList.add("fly");
+        modal.append(fly);
+        Object.assign(fly.style, {
+          left: end.x + "px",
+          top: end.y + "px",
+          width: end.width + "px",
+        });
+        let x = start.x - end.x + (start.width - end.width) / 2,
+          y = start.y - end.y + (start.width - end.width) / 2;
+        flight = fly.animate(
+          [
+            {
+              transform:
+                "translate(" +
+                x +
+                "px," +
+                y +
+                "px) scale(" +
+                start.width / end.width +
+                ") rotate(-90deg)",
+            },
+            {
+              transform:
+                "translate(" +
+                x * 0.45 +
+                "px," +
+                (y * 0.45 - 35) +
+                "px) scale(1.05) rotate(-35deg)",
+            },
+            { transform: "none" },
+          ],
+          { duration: 790, easing: "cubic-bezier(.25,.55,.3,1)" },
+        );
+        flight.onfinish = land;
+      }
+      grid.onclick = (e) => {
+        let btn = e.target.closest("button");
+        if (btn) openRecord(+btn.dataset.i, btn.querySelector(".disc").getBoundingClientRect());
+      };
+      $("rnd").onclick = () =>
+        openRecord(
+          Math.floor(Math.random() * records.length),
+          document.querySelector(".hero .disc").getBoundingClientRect(),
+        );
+      toggle.onclick = () => spin(!deck.classList.contains("spin"));
+      $("closeBtn").onclick = () => modal.close();
+      modal.onclose = clean;
+      $("prev").onclick = () => openRecord((current + records.length - 1) % records.length);
+      $("next").onclick = () => openRecord((current + 1) % records.length);
+      render();
+    </script>
+  </body>
+</html>

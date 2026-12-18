@@ -10,7 +10,16 @@ export default function PublicError({ reset }: { reset: () => void }) {
     <section className="scaffold-page error-state" role="alert">
       <h1>Не удалось загрузить данные</h1>
       <p>Проверьте подключение к API и попробуйте ещё раз.</p>
-      <button className="pill" disabled={pending} onClick={() => startTransition(() => { router.refresh(); reset(); })}>
+      <button
+        className="pill"
+        disabled={pending}
+        onClick={() =>
+          startTransition(() => {
+            router.refresh();
+            reset();
+          })
+        }
+      >
         {pending ? "Загрузка…" : "Повторить попытку"}
       </button>
     </section>

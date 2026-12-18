@@ -9,5 +9,9 @@ export default async function VinylPage({ params }: { params: Promise<{ id: stri
   if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) notFound();
   const vinyl = await getVinyl(Number(id));
   if (!vinyl) notFound();
-  return <section className="record-page"><VinylPlayer vinyl={vinyl} /></section>;
+  return (
+    <section className="record-page">
+      <VinylPlayer vinyl={vinyl} />
+    </section>
+  );
 }

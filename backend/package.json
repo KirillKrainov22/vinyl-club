@@ -10,26 +10,33 @@
     "start:dev": "nodemon --watch src --ext ts --exec ts-node src/main.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
-    "typecheck": "tsc --noEmit",
-    "test:e2e": "jest --runInBand --testRegex \".*\\\\.e2e-spec\\\\.ts$\""
-  },
-  "jest": {
-    "preset": "ts-jest",
-    "testEnvironment": "node"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tools.json && tsc -p tsconfig.test.json",
+    "test:e2e": "ts-node --project tsconfig.tools.json scripts/test-database.ts api",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:seed": "prisma db seed",
+    "prebuild": "npm run prisma:generate",
+    "pretypecheck": "npm run prisma:generate",
+    "pretest:db": "npm run prisma:generate",
+    "test:db": "ts-node --project tsconfig.tools.json scripts/test-database.ts database",
+    "pretest:e2e": "npm run prisma:generate"
   },
   "dependencies": {
-    "@nestjs/common": "11.1.6",
-    "@nestjs/core": "11.1.6",
-    "@nestjs/platform-express": "11.1.6",
-    "@nestjs/swagger": "11.2.0",
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/platform-express": "11.2.12",
+    "@nestjs/swagger": "11.4.8",
     "class-transformer": "0.5.1",
     "class-validator": "0.14.2",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
-    "dotenv": "17.2.2"
+    "dotenv": "17.2.2",
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
-    "@nestjs/testing": "11.1.6",
+    "@nestjs/testing": "11.2.12",
     "@types/express": "5.0.3",
     "@types/jest": "29.5.14",
     "@types/node": "22.18.0",
@@ -39,6 +46,11 @@
     "supertest": "7.1.4",
     "ts-jest": "29.4.1",
     "ts-node": "10.9.2",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "prisma": "7.10.1",
+    "@types/pg": "^8.15.6"
+  },
+  "overrides": {
+    "effect": "3.22.1"
   }
 }

@@ -8,3 +8,8 @@ out/
 npm-debug.log*
 
 backend/dist/
+
+# Database tooling and local test output
+backend/src/generated/
+backend/coverage/
+**/*.tsbuildinfo

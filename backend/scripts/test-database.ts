@@ -17,7 +17,8 @@ async function main() {
   await client.connect();
   try {
     await client.query(`CREATE SCHEMA "${schema}"`);
-    const migrate = spawnSync('prisma', ['migrate', 'deploy'], { env, stdio: 'inherit' });
+    // Run the local CLI through Node so Windows does not need a prisma.cmd shell.
+    const migrate = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy'], { env, stdio: 'inherit' });
     if (migrate.error) throw migrate.error;
     if (migrate.status !== 0) throw new Error('Не удалось подготовить тестовую схему.');
     // Prisma 7 загружает WASM через dynamic import; Jest нужен VM-флаг Node.
